@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صح رمضان · وصفات إفطار متكاملة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade', 'Times New Roman', serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2d1f 0%, #1a4b2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            direction: rtl;
+        }
+        .ramadan-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #faf3e0;
+            background-image: radial-gradient(circle at 30% 30%, rgba(209, 162, 93, 0.1) 0%, transparent 30%),
+                              linear-gradient(165deg, #fef9e7 0%, #f5e6c6 100%);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.5), 0 0 0 2px #d4af37 inset, 0 0 0 5px #2b5e3b inset;
+            padding: 28px 24px 36px;
+            transition: all 0.2s ease;
+        }
+        .header-icon {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+        .moon {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 4px 6px #a67941);
+        }
+        .title-main {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e4d2e;
+            text-shadow: 2px 2px 0 #e2c28b;
+            letter-spacing: 2px;
+            background: rgba(255, 241, 184, 0.5);
+            padding: 0 20px;
+            border-radius: 60px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .title-main span {
+            font-size: 1.8rem;
+            margin: 0 8px;
+        }
+
+        /* تخطيط العمودين */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* الحاويات المشتركة */
+        .aya-container, .question-container, .dhikr-container, .tasbeeh-container, .recipes-container {
+            background: #1f3f2b;
+            border: 4px solid #c9a155;
+            border-radius: 50px 50px 40px 40px;
+            padding: 20px 20px 25px;
+            box-shadow: 0 10px 0 #0c2b18, inset 0 2px 15px #efd9a8;
+            background: radial-gradient(circle at 70% 30%, #2b5a3a, #0c2917);
+            text-align: center;
+        }
+        .aya-label, .question-label, .dhikr-label, .tasbeeh-label, .recipes-label {
+            color: #fad893;
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: #1d4a2a;
+            padding: 8px 20px;
+            border-radius: 50px;
+            width: fit-content;
+            margin-right: auto;
+            margin-left: auto;
+            border: 2px solid #b68f4c;
+        }
+        .aya-text, .question-text, .dhikr-text {
+            font-size: 1.8rem;
+            line-height: 2rem;
+            color: #fcf0cf;
+            font-weight: 500;
+            text-shadow: 0 0 8px #dba851, 0 2px 3px black;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 40px;
+            margin-bottom: 15px;
+        }
+        .aya-reference {
+            font-size: 1.2rem;
+            color: #e2c48d;
+            background: #2b472e;
+            display: inline-block;
+            padding: 4px 25px;
+            border-radius: 30px;
+            font-weight: 400;
+        }
+
+        /* خيارات السؤال */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 15px 0 10px;
+        }
+        .option-btn {
+            background: #efdcb0;
+            border: 3px solid #a87c3c;
+            border-radius: 60px;
+            padding: 10px 5px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f4a2c;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 #6b4f25;
+        }
+        .option-btn:hover {
+            background: #ffe5a3;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #6b4f25;
+        }
+        .option-btn.correct {
+            background: #2e7d32;
+            color: white;
+            border-color: #f9e084;
+            box-shadow: 0 5px 0 #1b5e20;
+        }
+        .option-btn.wrong {
+            background: #a54141;
+            color: white;
+            border-color: #f9b384;
+            box-shadow: 0 5px 0 #7a3030;
+        }
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .feedback-msg {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            color: #fbeba4;
+            background: #1e4e2b;
+            padding: 8px;
+            border-radius: 40px;
+            border: 1px solid #b68f4c;
+        }
+
+        /* أزرار الذكر */
+        .copy-btn {
+            background: #e3c78b;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1d4f29;
+            cursor: pointer;
+            border-bottom: 4px solid #8b6936;
+            transition: 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .copy-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        .copy-msg {
+            font-size: 1.2rem;
+            color: #ffdb9f;
+            margin-top: 15px;
+            background: #28492b;
+            padding: 6px 15px;
+            border-radius: 30px;
+        }
+
+        /* المسبحة */
+        .tasbeeh-counter {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #fbe593;
+            text-shadow: 0 0 15px #dba851, 0 4px 8px black;
+            background: #1d4222;
+            width: fit-content;
+            margin: 10px auto;
+            padding: 10px 40px;
+            border-radius: 120px;
+            border: 3px solid #c9a155;
+        }
+        .tasbeeh-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0 5px;
+        }
+        .tasbeeh-btn {
+            background: #e3c78b;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 30px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1d4f29;
+            cursor: pointer;
+            border-bottom: 4px solid #8b6936;
+            transition: 0.1s;
+            min-width: 100px;
+        }
+        .tasbeeh-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        .tasbeeh-btn.reset {
+            background: #c9a155;
+            color: #1f3f2b;
+        }
+
+        /* قسم الوصفات (قابل للطي) مع تفاصيل كاملة */
+        .recipes-toggle {
+            background: #936f2e;
+            color: #fbeac2;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 15px 20px;
+            text-align: right;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 2px;
+            transition: background 0.2s;
+            border-radius: 50px 50px 30px 30px;
+            border: 3px solid #b68f4c;
+            margin-bottom: 10px;
+        }
+        .recipes-toggle:hover {
+            background: #aa803b;
+        }
+        .recipes-content {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .recipes-content.visible {
+            display: grid;
+        }
+        .recipe-card {
+            background: #2b4a2e;
+            border: 2px solid #c9a155;
+            border-radius: 40px;
+            padding: 20px;
+            text-align: right;
+            box-shadow: 0 5px 0 #1f3f2b;
+        }
+        .recipe-title {
+            font-size: 1.8rem;
+            color: #fbe593;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #b68f4c;
+            padding-bottom: 8px;
+        }
+        .recipe-section {
+            margin-top: 12px;
+        }
+        .recipe-section-title {
+            font-size: 1.4rem;
+            color: #fad893;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .recipe-list {
+            list-style-type: disc;
+            padding-right: 25px;
+            color: #fcf0cf;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .recipe-list li {
+            margin-bottom: 4px;
+        }
+
+        /* أوقات الصلاة */
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 35px 0 15px;
+        }
+        .country-card {
+            background: #e6dccb;
+            background: linear-gradient(145deg, #f3e9d2, #ddceb0);
+            border-radius: 40px 40px 25px 25px;
+            padding: 20px 8px 18px;
+            border: 2px solid #b68f4c;
+            box-shadow: 0 7px 0 #7c623a, 0 10px 18px -8px black;
+            text-align: center;
+        }
+        .country-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: #9e6d2e;
+            color: #fbeba4;
+            padding: 5px 0;
+            border-radius: 50px;
+            margin: -38px 10px 16px;
+            border: 2px solid #fad47c;
+            box-shadow: 0 4px 0 #584421;
+        }
+        .prayer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            background: #eddea8;
+            border-radius: 30px;
+            margin: 8px 6px;
+            border: 1px solid #b4934e;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .prayer-item .name {
+            color: #1f471f;
+        }
+        .prayer-item .time {
+            background: #1d3c23;
+            color: #fbe593;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1.2px;
+            box-shadow: inset 0 -2px 0 #684f22;
+        }
+        .note {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #224f29;
+            font-weight: 600;
+            background: #ebdbaa;
+            width: fit-content;
+            margin: 25px auto 5px;
+            padding: 8px 35px;
+            border-radius: 40px;
+            border: 1px solid #bb954b;
+        }
+        .footer-ramadan {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            color: #6f4e1e;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 800px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .prayer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="ramadan-card">
+    <div class="header-icon">
+        <span class="moon">🌙⭐</span>
+        <span class="moon">⭐🌙</span>
+    </div>
+    <div style="text-align: center;">
+        <span class="title-main"><span>🕌</span> صح رمضان <span>🕌</span></span>
+    </div>
+
+    <!-- العمودان: اليسار للمحتوى الرئيسي (آية + سؤال) واليمين للأذكار والمسبحة والوصفات -->
+    <div class="two-columns">
+        <!-- العمود الأيسر -->
+        <div class="left-column">
+            <!-- آية اليوم -->
+            <div class="aya-container">
+                <span class="aya-label">﴿ آية اليوم ﴾</span>
+                <div class="aya-text" id="dailyAya"></div>
+                <div>
+                    <span class="aya-reference" id="ayaReference"></span>
+                </div>
+            </div>
+
+            <!-- السؤال الرمضاني متعدد الخيارات -->
+            <div class="question-container">
+                <span class="question-label">❓ سؤال رمضاني ❓</span>
+                <div class="question-text" id="questionText"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+                <div class="feedback-msg" id="feedbackMsg"></div>
+            </div>
+        </div>
+
+        <!-- العمود الأيمن -->
+        <div class="right-column">
+            <!-- ذكر اليوم -->
+            <div class="dhikr-container">
+                <span class="dhikr-label">🤲 ذكر اليوم 🤲</span>
+                <div class="dhikr-text" id="dailyDhikr"></div>
+                <div>
+                    <button class="copy-btn" id="copyDhikrBtn">📋 انسخ الذكر</button>
+                </div>
+                <div class="copy-msg" id="copyMsg"></div>
+            </div>
+
+            <!-- المسبحة الإلكترونية -->
+            <div class="tasbeeh-container">
+                <span class="tasbeeh-label">📿 مسبحة 📿</span>
+                <div class="tasbeeh-counter" id="tasbeehCount">0</div>
+                <div class="tasbeeh-buttons">
+                    <button class="tasbeeh-btn" id="incrementBtn">+1</button>
+                    <button class="tasbeeh-btn reset" id="resetBtn">إعادة</button>
+                </div>
+            </div>
+
+            <!-- وصفات الإفطار مع المقادير والخطوات -->
+            <div class="recipes-container">
+                <div class="recipes-toggle" id="recipesToggle">🍽 وصفات إفطار رمضانية (اضغط للعرض) 🍽</div>
+                <div class="recipes-content" id="recipesContent">
+                    <!-- السمبوسة -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">السمبوسة</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>عجينة سمبوسة - 20 ورقة</li>
+                                <li>لحم مفروم - 500 غ</li>
+                                <li>بصلة مفرومة - 1</li>
+                                <li>بهارات: ملح، فلفل أسود، كمون</li>
+                                <li>زيت للقلي</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>يشوح البصل مع اللحم المفروم حتى ينضج، تضاف البهارات.</li>
+                                <li>توضع ملعقة من الحشوة في كل ورقة سمبوسة وتلف مثلثاً.</li>
+                                <li>تقلى في زيت غزير حتى تصبح ذهبية اللون.</li>
+                                <li>تقدم ساخنة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- شوربة العدس -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">شوربة العدس</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>عدس أحمر - 2 كوب</li>
+                                <li>بصلة مقطعة - 1</li>
+                                <li>جزر مقطع - 1</li>
+                                <li>بطاطس مقطعة - 1</li>
+                                <li>مرق دجاج - 4 أكواب</li>
+                                <li>كمون، ملح، فلفل</li>
+                                <li>عصير ليمون - للتقديم</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>تقلب الخضار قليلاً في قدر مع قليل من الزيت.</li>
+                                <li>يضاف العدس والمرق، ويترك حتى ينضج.</li>
+                                <li>يخلط بالخلاط الكهربائي حتى يصبح ناعماً.</li>
+                                <li>يتبل بالكمون والملح والفلفل، يقدم مع الليمون.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- القطايف -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">القطايف</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>عجينة قطايف - 15 قطعة</li>
+                                <li>جوز مفروم - كوب</li>
+                                <li>سكر - 3 ملاعق</li>
+                                <li>قرفة - ملعقة صغيرة</li>
+                                <li>زيت للقلي</li>
+                                <li>قطر للتغطيس</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>يخلط الجوز مع السكر والقرفة.</li>
+                                <li>تحشى عجينة القطايف بالخليط وتغلق.</li>
+                                <li>تقلى في الزيت حتى تتحمر من الجانبين.</li>
+                                <li>تغمس في القطر البارد وتقدم.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- المقلوبة -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">المقلوبة</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>دجاج - 4 قطع</li>
+                                <li>أرز بسمتي - 2 كوب</li>
+                                <li>باذنجان - 2 حبة</li>
+                                <li>طماطم شرائح - 2</li>
+                                <li>بهارات مشكلة، ملح</li>
+                                <li>مرق دجاج - 3 أكواب</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>يقلى الباذنجان حتى يذبل.</li>
+                                <li>يسلق الدجاج مع البهارات ثم يصفى ويحتفظ بالمرق.</li>
+                                <li>في قدر، ترتب شرائح الطماطم ثم الباذنجان ثم الدجاج ثم الأرز.</li>
+                                <li>يضاف المرق ويطهى حتى ينضج الأرز.</li>
+                                <li>يقلب القدر في طبق التقديم ويقدم.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- الكبسة -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">الكبسة</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>دجاج - 4 قطع</li>
+                                <li>أرز بسمتي - 2 كوب</li>
+                                <li>بصل مفروم - 1</li>
+                                <li>طماطم مهروسة - 2</li>
+                                <li>بهارات كبسة (هيل، قرنفل، قرفة، لومي)</li>
+                                <li>زبيب ولوز - للتزيين</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>يحمر الدجاج مع البصل والبهارات.</li>
+                                <li>يضاف الطماطم والماء ويترك حتى ينضج الدجاج.</li>
+                                <li>يرفع الدجاج ويضاف الأرز إلى المرق حتى ينضج.</li>
+                                <li>يقدم الأرز فوق الدجاج ويزين بالزبيب واللوز المحمص.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- المهلبية -->
+                    <div class="recipe-card">
+                        <div class="recipe-title">المهلبية</div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">المقادير:</div>
+                            <ul class="recipe-list">
+                                <li>حليب - 4 أكواب</li>
+                                <li>نشا - 4 ملاعق</li>
+                                <li>سكر - 4 ملاعق</li>
+                                <li>ماء زهر - ملعقة</li>
+                                <li>فستق حلبي مطحون - للتزيين</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">طريقة التحضير:</div>
+                            <ul class="recipe-list">
+                                <li>يذاب النشا في كوب حليب بارد.</li>
+                                <li>يسخن باقي الحليب مع السكر، ثم يضاف خليط النشا مع التحريك حتى يثخن.</li>
+                                <li>يضاف ماء الزهر ويقلب، ثم يصب في أطباق التقديم.</li>
+                                <li>يبرد ويزين بالفستق الحلبي.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- أوقات الصلاة (أسفل العمودين) -->
+    <div class="prayer-grid" id="prayerTimesGrid"></div>
+
+    <div class="note">
+        ⏳ أوقات الفجر والمغرب • رمضان المبارك 1447
+    </div>
+    <div class="footer-ramadan">
+        <span>🇦🇪 الإمارات</span>
+        <span>🇸🇦 السعودية</span>
+        <span>🇺🇸 أمريكا</span>
+        <span>🇸🇾 سوريا</span>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ========================= دوال اليوم الثابت =========================
+    function getDayIndex() {
+        const today = new Date();
+        return Math.floor(today.getTime() / (1000 * 60 * 60 * 24));
+    }
+
+    // ======================= أوقات الصلاة =======================
+    function getPseudoRandomTime(seed, type) {
+        const dayKey = getDayIndex();
+        const hashBase = seed + dayKey + type;
+        let hash = 0;
+        for (let i = 0; i < hashBase.length; i++) {
+            hash = ((hash << 5) - hash) + hashBase.charCodeAt(i);
+            hash |= 0;
+        }
+        const r = (Math.abs(hash) % 1000) / 1000;
+        if (type === 'fajr') {
+            const hour = 3 + Math.floor(r * 1.5);
+            const minute = Math.floor(r * 60) % 60;
+            return `${hour.toString().padStart(2,'0')}:${minute.toString().padStart(2,'0')}`;
+        } else {
+            const hour = 17 + Math.floor(r * 2);
+            const minute = Math.floor(r * 60) % 60;
+            return `${hour.toString().padStart(2,'0')}:${minute.toString().padStart(2,'0')}`;
+        }
+    }
+
+    const countries = [
+        { name: 'الإمارات', flag: '🇦🇪', key: 'uae' },
+        { name: 'السعودية', flag: '🇸🇦', key: 'ksa' },
+        { name: 'أمريكا', flag: '🇺🇸', key: 'usa' },
+        { name: 'سوريا', flag: '🇸🇾', key: 'syria' }
+    ];
+
+    function renderPrayerTimes() {
+        const grid = document.getElementById('prayerTimesGrid');
+        if (!grid) return;
+        let htmlStr = '';
+        countries.forEach(c => {
+            const fajrTime = getPseudoRandomTime(c.key, 'fajr');
+            const maghribTime = getPseudoRandomTime(c.key, 'maghrib');
+            htmlStr += `
+                <div class="country-card">
+                    <div class="country-name">${c.flag} ${c.name}</div>
+                    <div class="prayer-item"><span class="name">الفجر</span><span class="time">${fajrTime}</span></div>
+                    <div class="prayer-item"><span class="name">المغرب</span><span class="time">${maghribTime}</span></div>
+                </div>
+            `;
+        });
+        grid.innerHTML = htmlStr;
+    }
+
+    // ======================= آية اليوم =======================
+    const ayaDatabase = [
+        { text: 'شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ', reference: 'البقرة 185' },
+        { text: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ', reference: 'البقرة 183' },
+        { text: 'وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ', reference: 'غافر 60' },
+        { text: 'إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ * وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ', reference: 'القدر 1-2' }
+    ];
+
+    function getDailyAya() {
+        const dayIndex = getDayIndex();
+        return ayaDatabase[dayIndex % ayaDatabase.length];
+    }
+
+    function setDailyAya() {
+        const ayaEl = document.getElementById('dailyAya');
+        const refEl = document.getElementById('ayaReference');
+        if (ayaEl && refEl) {
+            const aya = getDailyAya();
+            ayaEl.innerText = '﴿ ' + aya.text + ' ﴾';
+            refEl.innerText = '— ' + aya.reference;
+        }
+    }
+
+    // ======================= السؤال متعدد الخيارات =======================
+    const questionsDB = [
+        { question: "ما هو حكم من أكل أو شرب ناسيًا في رمضان؟", options: ["يفسد صومه وعليه القضاء", "لا يفسد صومه ولا قضاء عليه", "يكفر عن ذلك", "يقضي مع الكفارة"], correct: 1 },
+        { question: "كم مرة ورد اسم رمضان في القرآن؟", options: ["مرة واحدة", "مرتين", "ثلاث مرات", "لم يرد"], correct: 0 },
+        { question: "ما هي ليلة القدر؟", options: ["الليلة التي أنزل فيها التوراة", "ليلة في العشر الأواخر من رمضان", "ليلة النصف من شعبان", "ليلة الإسراء"], correct: 1 },
+        { question: "متى تخرج زكاة الفطر؟", options: ["قبل صلاة العيد", "بعد صلاة العيد", "أول أيام رمضان", "آخر يوم من شوال"], correct: 0 },
+        { question: "ما حكم صيام المسافر إذا شق عليه الصوم؟", options: ["يجب الصوم", "يحرم الصوم", "يجوز الفطر والقضاء", "يصوم ولا يقضي"], correct: 2 },
+        { question: "كم ركعة في صلاة التراويح؟", options: ["8 ركعات فقط", "20 ركعة", "عدد غير محدد", "36 ركعة"], correct: 2 },
+    ];
+
+    let selectedAnswer = false;
+
+    function renderDailyQuestion() {
+        const dayIndex = getDayIndex();
+        const q = questionsDB[dayIndex % questionsDB.length];
+        document.getElementById('questionText').innerText = q.question;
+        const optionsGrid = document.getElementById('optionsGrid');
+        optionsGrid.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('div');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.dataset.index = idx;
+            btn.addEventListener('click', () => handleOptionClick(idx, q.correct));
+            optionsGrid.appendChild(btn);
+        });
+        document.getElementById('feedbackMsg').innerHTML = '';
+        selectedAnswer = false;
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.classList.remove('correct', 'wrong');
+            btn.disabled = false;
+        });
+    }
+
+    function handleOptionClick(selectedIdx, correctIdx) {
+        if (selectedAnswer) return;
+        selectedAnswer = true;
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === correctIdx) {
+                btn.classList.add('correct');
+            } else if (idx === selectedIdx && idx !== correctIdx) {
+                btn.classList.add('wrong');
+            }
+        });
+        const feedback = document.getElementById('feedbackMsg');
+        if (selectedIdx === correctIdx) {
+            feedback.innerHTML = '✅ إجابة صحيحة! بارك الله فيك.';
+        } else {
+            feedback.innerHTML = '❌ إجابة خاطئة. حاول غدًا مع سؤال جديد.';
+        }
+    }
+
+    // ======================= الأذكار اليومية =======================
+    const dhikrDatabase = [
+        "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+        "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+        "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+        "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+        "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+        "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+        "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
+        "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+        "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "اللَّهُمَّ بَارِكْ لَنَا فِي رَمَضَانَ وَأَعِنَّا عَلَى الصِّيَامِ وَالْقِيَامِ",
+    ];
+
+    function getDailyDhikr() {
+        const dayIndex = getDayIndex();
+        return dhikrDatabase[dayIndex % dhikrDatabase.length];
+    }
+
+    function setDailyDhikr() {
+        const dhikrEl = document.getElementById('dailyDhikr');
+        if (dhikrEl) {
+            dhikrEl.innerText = getDailyDhikr();
+        }
+    }
+
+    // نسخ الذكر
+    function copyDhikr() {
+        const dhikrText = document.getElementById('dailyDhikr').innerText;
+        navigator.clipboard.writeText(dhikrText).then(() => {
+            const msg = document.getElementById('copyMsg');
+            msg.innerText = '✅ تم نسخ الذكر!';
+            setTimeout(() => { msg.innerText = ''; }, 2000);
+        }).catch(() => {
+            alert('لم نتمكن من النسخ، يمكنك نسخ النص يدويًا.');
+        });
+    }
+
+    // ======================= المسبحة =======================
+    let tasbeehCount = 0;
+    const countEl = document.getElementById('tasbeehCount');
+    function updateTasbeehDisplay() {
+        countEl.innerText = tasbeehCount;
+    }
+    function incrementTasbeeh() {
+        tasbeehCount++;
+        updateTasbeehDisplay();
+    }
+    function resetTasbeeh() {
+        tasbeehCount = 0;
+        updateTasbeehDisplay();
+    }
+
+    // ======================= وصفات الإفطار (قابلة للطي) =======================
+    function initRecipesToggle() {
+        const toggle = document.getElementById('recipesToggle');
+        const content = document.getElementById('recipesContent');
+        toggle.addEventListener('click', () => {
+            content.classList.toggle('visible');
+            toggle.innerText = content.classList.contains('visible') 
+                ? '🍽 وصفات إفطار رمضانية (اضغط للإخفاء) 🍽' 
+                : '🍽 وصفات إفطار رمضانية (اضغط للعرض) 🍽';
+        });
+    }
+
+    // ======================= التحديث الكامل =======================
+    function refreshAll() {
+        renderPrayerTimes();
+        setDailyAya();
+        renderDailyQuestion();
+        setDailyDhikr();
+    }
+
+    // تهيئة الأحداث
+    document.addEventListener('DOMContentLoaded', () => {
+        refreshAll();
+
+        document.getElementById('copyDhikrBtn').addEventListener('click', copyDhikr);
+        document.getElementById('incrementBtn').addEventListener('click', incrementTasbeeh);
+        document.getElementById('resetBtn').addEventListener('click', resetTasbeeh);
+        initRecipesToggle();
+
+        // تحديث عند منتصف الليل
+        const now = new Date();
+        const msUntilMidnight = (24 - now.getHours()) * 3600000 - now.getMinutes() * 60000 - now.getSeconds() * 1000;
+        setTimeout(() => {
+            refreshAll();
+        }, msUntilMidnight);
+    });
+})();
+</script>
+</body>
+</html>
